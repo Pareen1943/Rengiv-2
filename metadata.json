@@ -1,0 +1,6 @@
+{
+  "name": "Rengiv",
+  "description": "Smart Local Rental & Reuse Platform — rent or buy products, sell unused items, book local transport, and discover houses, rooms, and land.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

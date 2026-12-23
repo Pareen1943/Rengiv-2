@@ -1,0 +1,71 @@
+.techtext-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.techtext-root[data-clickable="true"] {
+  cursor: pointer;
+}
+
+.techtext-root:focus-visible {
+  outline: 2px solid #1f5c45;
+  outline-offset: -4px;
+}
+
+.techtext-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.techtext-glyph-solid,
+.techtext-glyph-outline {
+  pointer-events: none;
+  shape-rendering: geometricPrecision;
+  text-rendering: geometricPrecision;
+}
+
+.techtext-selection-box {
+  pointer-events: none;
+  shape-rendering: crispEdges;
+}
+
+.techtext-speck {
+  pointer-events: none;
+  shape-rendering: crispEdges;
+}
+
+.techtext-label {
+  pointer-events: none;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.techtext-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .techtext-root[data-clickable="true"] {
+    cursor: default;
+  }
+}
