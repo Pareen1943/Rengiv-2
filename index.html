@@ -18,21 +18,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
           var saved = localStorage.getItem("rengiv-theme");
-          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+          var theme = saved === "dark" || saved === "light" ? saved : "dark";
           if (theme === "dark") document.documentElement.classList.add("dark");
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#f7f5f0] text-[#141414] antialiased selection:bg-[#1f5c45] selection:text-[#f7f5f0] dark:bg-[#0f0f0e] dark:text-[#ece7dd] dark:selection:bg-[#8ec4ad] dark:selection:text-[#111110]">
+  <body class="bg-[#f6f4ef] text-[#141413] antialiased selection:bg-[#1f5c45] selection:text-[#f6f4ef] dark:bg-[#070709] dark:text-[#f3f0e8] dark:selection:bg-[#f2be72] dark:selection:text-[#0c0c0f]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -7,54 +7,69 @@ import {
   type PropertyListing,
   type PropertyOffer,
 } from "../utils/marketplaceLogic";
+import { RevealBlock, SectionAmbient, SectionEyebrow, SpotlightCard } from "./RaycastPrimitives";
+
+import houseImg from "../assets/images/rengiv_property_house_1798120997510.jpg";
+import roomImg from "../assets/images/rengiv_property_room_1798120996136.jpg";
+import townhouseImg from "../assets/images/rengiv_property_townhouse_1798121044393.jpg";
+
+const PROPERTY_MEDIA: Record<string, string> = {
+  "prop-house-1": houseImg,
+  "prop-room-1": roomImg,
+  "prop-house-2": townhouseImg,
+};
 
 interface PropertiesSectionProps {
   properties: PropertyListing[];
   inquiries: PropertyInquiry[];
-  onSubmitInquiry: (inquiry: PropertyInquiry) => void;
+  onSubmitInquiry: (inquiry: PropertyInquiry) => boolean | void;
   wishlistedIds: Set<string>;
   onToggleWishlist: (propertyId: string) => void;
   highlightedId?: string | null;
 }
 
-function LandSurveyPlat({ title, areaLabel, neighborhood }: { title: string; areaLabel: string; neighborhood: string }) {
+function LandSurveyPlat({
+  title,
+  areaLabel,
+  neighborhood,
+}: {
+  title: string;
+  areaLabel: string;
+  neighborhood: string;
+}) {
   return (
     <div
-      className="relative flex h-full w-full flex-col justify-between bg-[#e9e4d7] p-5 text-[#141414] dark:bg-[#181d1a] dark:text-[#ece7dd]"
+      className="relative flex h-full w-full flex-col justify-between bg-[#eae6dc] p-5 text-[#141413] dark:bg-[#0e1312] dark:text-[#ece7dd]"
       aria-label={`Architectural land survey plat for ${title}`}
     >
-      <div className="flex items-center justify-between pr-12 text-[11px] font-mono text-[#57534a] dark:text-[#969084]">
+      <div className="flex items-center justify-between pr-12 font-mono text-[10px] tracking-[0.14em] text-[#5a564e] dark:text-[#8fa39c]">
         <span>PLAT SURVEY · {neighborhood.toUpperCase()}</span>
         <span>N ↑</span>
       </div>
       <svg viewBox="0 0 300 155" fill="none" className="my-2 h-full w-full" aria-hidden="true">
-        {/* Topographic elevation contours */}
-        <path d="M10 120 C80 95, 160 115, 290 78" strokeWidth="1.2" className="stroke-[#cfc8b6] dark:stroke-white/12" />
-        <path d="M10 95 C90 68, 170 86, 290 48" strokeWidth="1.2" className="stroke-[#cfc8b6] dark:stroke-white/12" />
-        <path d="M10 68 C100 42, 180 58, 290 22" strokeWidth="1.2" className="stroke-[#cfc8b6] dark:stroke-white/12" />
-        <path d="M10 142 C90 124, 175 138, 290 108" strokeWidth="1.2" className="stroke-[#cfc8b6] dark:stroke-white/12" />
-        {/* Parcel boundary polygon */}
+        <path d="M10 120 C80 95, 160 115, 290 78" strokeWidth="1.1" className="stroke-[#cfc8b6] dark:stroke-white/[0.09]" />
+        <path d="M10 95 C90 68, 170 86, 290 48" strokeWidth="1.1" className="stroke-[#cfc8b6] dark:stroke-white/[0.09]" />
+        <path d="M10 68 C100 42, 180 58, 290 22" strokeWidth="1.1" className="stroke-[#cfc8b6] dark:stroke-white/[0.09]" />
+        <path d="M10 142 C90 124, 175 138, 290 108" strokeWidth="1.1" className="stroke-[#cfc8b6] dark:stroke-white/[0.09]" />
         <polygon
           points="56,34 228,24 252,118 76,132"
-          fillOpacity="0.14"
-          strokeWidth="2.2"
+          fillOpacity="0.16"
+          strokeWidth="2"
           className="fill-[#1f5c45] stroke-[#1f5c45] dark:fill-[#8ec4ad] dark:stroke-[#8ec4ad]"
         />
-        {/* Architectural setback dashed lines */}
         <polygon
           points="72,48 214,40 234,106 88,118"
-          strokeWidth="1.2"
+          strokeWidth="1.1"
           strokeDasharray="4 4"
-          className="stroke-[#141414] dark:stroke-[#ece7dd]/65"
+          className="stroke-[#141413]/70 dark:stroke-[#ece7dd]/55"
         />
-        {/* Corner survey pins */}
-        <circle cx="56" cy="34" r="3.5" className="fill-[#141414] dark:fill-[#ece7dd]" />
-        <circle cx="228" cy="24" r="3.5" className="fill-[#141414] dark:fill-[#ece7dd]" />
-        <circle cx="252" cy="118" r="3.5" className="fill-[#141414] dark:fill-[#ece7dd]" />
-        <circle cx="76" cy="132" r="3.5" className="fill-[#141414] dark:fill-[#ece7dd]" />
+        <circle cx="56" cy="34" r="3.5" className="fill-[#141413] dark:fill-[#f2be72]" />
+        <circle cx="228" cy="24" r="3.5" className="fill-[#141413] dark:fill-[#f2be72]" />
+        <circle cx="252" cy="118" r="3.5" className="fill-[#141413] dark:fill-[#f2be72]" />
+        <circle cx="76" cy="132" r="3.5" className="fill-[#141413] dark:fill-[#f2be72]" />
       </svg>
-      <div className="flex items-center justify-between text-xs font-mono tabular-nums text-[#141414] dark:text-[#ece7dd]">
-        <span>LOT AREA: {areaLabel}</span>
+      <div className="flex items-center justify-between font-mono text-[11px] tabular-nums text-[#141413] dark:text-[#ece7dd]">
+        <span>AREA: {areaLabel}</span>
         <span className="text-[#1f5c45] dark:text-[#8ec4ad]">SURVEYED</span>
       </div>
     </div>
@@ -63,8 +78,9 @@ function LandSurveyPlat({ title, areaLabel, neighborhood }: { title: string; are
 
 function PropertyVisual({ property }: { property: PropertyListing }) {
   const [failed, setFailed] = React.useState(false);
+  const src = PROPERTY_MEDIA[property.id] ?? property.image;
 
-  if (property.kind === "land" || !property.image || failed) {
+  if (property.kind === "land" || !src || failed) {
     return (
       <LandSurveyPlat
         title={property.title}
@@ -76,11 +92,11 @@ function PropertyVisual({ property }: { property: PropertyListing }) {
 
   return (
     <img
-      src={property.image}
+      src={src}
       alt={property.title}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
     />
   );
 }
@@ -109,6 +125,16 @@ export function PropertiesSection({
   );
 
   const inquiredIds = React.useMemo(() => new Set(inquiries.map((i) => i.propertyId)), [inquiries]);
+  const showFeaturedLayout = kind === "all" && offer === "all" && filtered.length >= 4;
+
+  React.useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   const handleInquiry = (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,7 +148,7 @@ export function PropertiesSection({
       return;
     }
     setFormError(null);
-    onSubmitInquiry({
+    const executed = onSubmitInquiry({
       id: `inq-${Date.now()}`,
       propertyId: selected.id,
       propertyTitle: selected.title,
@@ -131,6 +157,9 @@ export function PropertiesSection({
       preferredDate,
       message: message.trim() || "Interested in viewing this space.",
     });
+    if (executed === false) {
+      return;
+    }
     setName("");
     setEmail("");
     setMessage("");
@@ -140,28 +169,28 @@ export function PropertiesSection({
   return (
     <section
       id="properties"
-      className="border-b border-[#e2ddd2] bg-[#f7f5f0] py-20 transition-colors duration-300 dark:border-white/10 dark:bg-[#111110] lg:py-24"
+      className="relative scroll-mt-16 overflow-hidden border-b border-[#e2ddd2] bg-[#f6f4ef] py-22 text-[#141413] transition-colors duration-300 dark:border-white/[0.08] dark:bg-[#09090c] dark:text-[#f3f0e8] lg:py-28"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <SectionAmbient tone="amber" align="left" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <RevealBlock className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#1f5c45] dark:text-[#8ec4ad]">
-              04. Properties — Houses, Rooms &amp; Land
-            </p>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#141414] dark:text-[#f7f5f0] sm:text-4xl">
+            <SectionEyebrow index="04" label="Properties · Houses, Rooms & Land" accent="amber" />
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-[#141413] dark:text-[#faf7f0] sm:text-5xl sm:leading-[1.06]">
               Discover houses, rooms and land to rent or buy.
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#57534a] dark:text-[#b4aea2]">
-              A dedicated Rengiv marketplace separate from everyday goods—browse verified local homes, sunlit rooms, and
+            <p className="mt-3.5 text-base leading-relaxed text-[#5a564e] dark:text-[#b2ada2]">
+              A dedicated marketplace separate from everyday goods—browse verified local homes, sunlit rooms, and
               surveyed land parcels directly from owners.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <div
               role="group"
               aria-label="Filter property type"
-              className="inline-flex items-center gap-1 rounded-lg border border-[#ded8cc] bg-[#ece7dd] p-1 dark:border-white/12 dark:bg-[#1a1917]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#141413]/12 bg-[#eae6dc] p-1 dark:border-white/[0.1] dark:bg-white/[0.04]"
             >
               {(
                 [
@@ -176,10 +205,10 @@ export function PropertiesSection({
                   type="button"
                   onClick={() => setKind(tab.id)}
                   aria-pressed={kind === tab.id}
-                  className={`h-9 rounded-md px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-9 rounded-full px-3.5 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     kind === tab.id
-                      ? "bg-[#141414] text-[#ece7dd] dark:bg-[#ece7dd] dark:text-[#141414]"
-                      : "text-[#57534a] hover:text-[#141414] dark:text-[#a7a195] dark:hover:text-[#f7f5f0]"
+                      ? "rg-liquid-glass-solid bg-[#141413] text-[#f6f4ef] dark:bg-[#f5efe4] dark:text-[#0d0d10]"
+                      : "rg-liquid-glass bg-white/40 text-[#5a564e] hover:text-[#141413] dark:bg-white/[0.03] dark:text-[#a8a296] dark:hover:text-[#faf7f0]"
                   }`}
                 >
                   {tab.label}
@@ -190,7 +219,7 @@ export function PropertiesSection({
             <div
               role="group"
               aria-label="Filter rent or buy properties"
-              className="inline-flex items-center gap-1 rounded-lg border border-[#ded8cc] bg-white p-1 dark:border-white/12 dark:bg-[#181715]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#141413]/12 bg-white p-1 dark:border-white/[0.1] dark:bg-white/[0.03]"
             >
               {(["all", "rent", "buy"] as const).map((o) => (
                 <button
@@ -198,10 +227,10 @@ export function PropertiesSection({
                   type="button"
                   onClick={() => setOffer(o)}
                   aria-pressed={offer === o}
-                  className={`h-9 rounded-md px-3 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`h-9 rounded-full px-3 text-xs font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     offer === o
-                      ? "bg-[#1f5c45] text-[#f7f5f0] dark:bg-[#8ec4ad] dark:text-[#111110]"
-                      : "text-[#57534a] hover:text-[#141414] dark:text-[#a7a195] dark:hover:text-[#f7f5f0]"
+                      ? "rg-liquid-glass-solid bg-[#1f5c45] text-[#f6f4ef] dark:bg-[#8ec4ad] dark:text-[#0b0d0c]"
+                      : "rg-liquid-glass bg-white/40 text-[#5a564e] hover:text-[#141413] dark:bg-white/[0.03] dark:text-[#a8a296] dark:hover:text-[#faf7f0]"
                   }`}
                 >
                   {o === "all" ? "Rent & Buy" : o === "rent" ? "Rent" : "Buy"}
@@ -209,12 +238,12 @@ export function PropertiesSection({
               ))}
             </div>
           </div>
-        </div>
+        </RevealBlock>
 
         {/* Property Cards */}
         {filtered.length === 0 ? (
-          <div className="mt-10 rounded-xl border border-[#e2ddd2] bg-white px-6 py-14 text-center dark:border-white/10 dark:bg-[#181715]">
-            <p className="text-base font-semibold text-[#141414] dark:text-[#f7f5f0]">
+          <div className="rg-card-elevated mt-10 rounded-2xl px-6 py-16 text-center">
+            <p className="text-base font-semibold text-[#141413] dark:text-[#faf7f0]">
               No properties match this combination yet.
             </p>
             <button
@@ -223,7 +252,7 @@ export function PropertiesSection({
                 setKind("all");
                 setOffer("all");
               }}
-              className="mt-4 inline-flex h-10 items-center rounded-full bg-[#141414] px-5 text-xs font-semibold text-[#ece7dd] hover:bg-[#1f5c45] dark:bg-[#ece7dd] dark:text-[#141414] dark:hover:bg-[#8ec4ad] cursor-pointer"
+              className="rg-liquid-glass-solid mt-5 inline-flex h-10 items-center rounded-full bg-[#141413] px-5 text-xs font-semibold text-[#f6f4ef] hover:bg-[#1f5c45] dark:bg-[#f5efe4] dark:text-[#0d0d10] dark:hover:bg-white cursor-pointer"
             >
               Show All Spaces
             </button>
@@ -231,122 +260,150 @@ export function PropertiesSection({
         ) : (
           <div
             data-testid="properties-grid"
-            className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {filtered.map((property) => {
+            {filtered.map((property, index) => {
               const hasInquired = inquiredIds.has(property.id);
               const isHighlighted = highlightedId === property.id;
               const isSaved = wishlistedIds.has(property.id);
+              const isFeatured = showFeaturedLayout && index === 0;
+
               return (
-                <article
+                <RevealBlock
                   key={property.id}
-                  className={`group flex flex-col overflow-hidden rounded-xl border bg-white transition-all duration-200 hover:-translate-y-0.5 dark:bg-[#181715] ${
-                    isHighlighted
-                      ? "border-[#1f5c45] ring-2 ring-[#1f5c45]/25 dark:border-[#8ec4ad] dark:ring-[#8ec4ad]/25"
-                      : "border-[#e2ddd2] dark:border-white/10"
-                  }`}
+                  delay={Math.min(index * 0.045, 0.22)}
+                  className={isFeatured ? "sm:col-span-2 lg:col-span-2" : ""}
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#ece7dd] dark:bg-[#1d1c19]">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setFormError(null);
-                        setSelected(property);
-                      }}
-                      aria-label={`View ${property.title}`}
-                      className="h-full w-full text-left cursor-pointer"
-                    >
-                      <PropertyVisual property={property} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onToggleWishlist(property.id)}
-                      aria-pressed={isSaved}
-                      aria-label={isSaved ? `Remove ${property.title} from wishlist` : `Bookmark ${property.title}`}
-                      data-testid={`bookmark-property-${property.id}`}
-                      className={`absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-xs transition-colors cursor-pointer ${
-                        isSaved
-                          ? "border-[#1f5c45] bg-[#1f5c45] text-[#f7f5f0] hover:bg-[#184836] dark:border-[#8ec4ad] dark:bg-[#8ec4ad] dark:text-[#111110] dark:hover:bg-[#a6d4c0]"
-                          : "border-[#141414]/15 bg-[#f7f5f0]/90 text-[#141414] hover:border-[#141414] hover:bg-[#f7f5f0] dark:border-white/20 dark:bg-[#141311]/85 dark:text-[#f7f5f0] dark:hover:border-white/45 dark:hover:bg-[#141311]"
-                      }`}
-                    >
-                      <Bookmark className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`} aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-center gap-2 text-xs text-[#6e6a61] dark:text-[#969084]">
-                      <span className="capitalize">{property.kind}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{property.offer === "rent" ? "For Rent" : "For Sale"}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{property.neighborhood}</span>
-                    </div>
-
-                    <h3 className="mt-2 text-lg font-semibold leading-snug text-[#141414] dark:text-[#f7f5f0]">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFormError(null);
-                          setSelected(property);
-                        }}
-                        className="text-left hover:text-[#1f5c45] dark:hover:text-[#8ec4ad] transition-colors cursor-pointer"
-                      >
-                        {property.title}
-                      </button>
-                    </h3>
-
-                    <p className="mt-1.5 text-xs text-[#57534a] dark:text-[#a7a195]">
-                      {property.areaLabel} · {property.specs}
-                    </p>
-
-                    <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-[#57534a] dark:text-[#b4aea2]">
-                      {property.description}
-                    </p>
-
-                    <div className="mt-auto pt-5">
-                      <div className="flex items-baseline justify-between border-t border-[#ece7dd] pt-4 dark:border-white/10">
-                        <span className="font-mono text-lg font-bold tabular-nums text-[#141414] dark:text-[#f7f5f0]">
-                          ${property.price.toLocaleString()}
-                          {property.priceUnit === "/mo" && (
-                            <span className="font-sans text-xs font-normal text-[#6e6a61] dark:text-[#969084]">
-                              {" "}
-                              / mo
-                            </span>
-                          )}
-                        </span>
-                        <span className="text-xs font-medium text-[#1f5c45] dark:text-[#8ec4ad]">
-                          {property.availability}
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setFormError(null);
-                          setSelected(property);
-                        }}
-                        className={`mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors cursor-pointer ${
-                          hasInquired
-                            ? "border border-[#1f5c45] bg-[#f7f5f0] text-[#1f5c45] dark:border-[#8ec4ad] dark:bg-[#121110] dark:text-[#8ec4ad]"
-                            : "bg-[#141414] text-[#ece7dd] hover:bg-[#1f5c45] dark:bg-[#ece7dd] dark:text-[#141414] dark:hover:bg-[#8ec4ad]"
+                  <SpotlightCard
+                    accent="amber"
+                    className={`group flex h-full flex-col hover:-translate-y-0.5 ${
+                      isHighlighted
+                        ? "ring-2 ring-[#1f5c45]/60 dark:ring-[#f2be72]/70"
+                        : ""
+                    }`}
+                  >
+                    <article className={`flex h-full flex-col ${isFeatured ? "md:flex-row" : ""}`}>
+                      <div
+                        className={`relative overflow-hidden bg-[#eae6dc] dark:bg-[#121216] ${
+                          isFeatured
+                            ? "aspect-[4/3] md:aspect-auto md:w-[54%] md:shrink-0"
+                            : "aspect-[4/3] w-full"
                         }`}
                       >
-                        {hasInquired ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                            <span>Viewing Requested</span>
-                          </>
-                        ) : (
-                          <>
-                            <span>Inspect &amp; Request Tour</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  </div>
-                </article>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFormError(null);
+                            setSelected(property);
+                          }}
+                          aria-label={`View ${property.title}`}
+                          className="h-full w-full text-left cursor-pointer"
+                        >
+                          <PropertyVisual property={property} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onToggleWishlist(property.id)}
+                          aria-pressed={isSaved}
+                          aria-label={
+                            isSaved
+                              ? `Remove ${property.title} from wishlist`
+                              : `Bookmark ${property.title}`
+                          }
+                          data-testid={`bookmark-property-${property.id}`}
+                          className={`absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border cursor-pointer ${
+                            isSaved
+                              ? "rg-liquid-glass-solid border-[#1f5c45] bg-[#1f5c45] text-[#f6f4ef] hover:bg-[#184836] dark:border-[#f2be72] dark:bg-[#f2be72] dark:text-[#0d0d10]"
+                              : "rg-liquid-glass border-[#141413]/15 bg-[#f6f4ef]/82 text-[#141413] hover:bg-[#f6f4ef] dark:border-white/20 dark:bg-[#0d0d10]/70 dark:text-[#f5f1e8] dark:hover:border-white/40 dark:hover:bg-[#0d0d10]/90"
+                          }`}
+                        >
+                          <Bookmark className={`h-4 w-4 ${isSaved ? "fill-current" : ""}`} aria-hidden="true" />
+                        </button>
+                      </div>
+
+                      <div className={`flex flex-1 flex-col ${isFeatured ? "p-6 sm:p-7" : "p-5"}`}>
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#6b665d] dark:text-[#969084]">
+                          <span className="capitalize">{property.kind}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{property.offer === "rent" ? "For Rent" : "For Sale"}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{property.neighborhood}</span>
+                        </div>
+
+                        <h3
+                          className={`mt-2.5 font-semibold leading-snug text-[#141413] dark:text-[#faf7f0] ${
+                            isFeatured ? "text-xl sm:text-2xl tracking-tight" : "text-lg"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setFormError(null);
+                              setSelected(property);
+                            }}
+                            className="text-left transition-colors hover:text-[#1f5c45] dark:hover:text-[#f2be72] cursor-pointer"
+                          >
+                            {property.title}
+                          </button>
+                        </h3>
+
+                        <p className="mt-1.5 text-xs text-[#5a564e] dark:text-[#a8a296]">
+                          {property.areaLabel} · {property.specs}
+                        </p>
+
+                        <p
+                          className={`mt-2.5 text-sm leading-relaxed text-[#5a564e] dark:text-[#a8a296] ${
+                            isFeatured ? "line-clamp-4" : "line-clamp-2"
+                          }`}
+                        >
+                          {property.description}
+                        </p>
+
+                        <div className="mt-auto pt-5">
+                          <div className="flex items-baseline justify-between gap-2 border-t border-[#141413]/10 pt-4 dark:border-white/[0.08]">
+                            <span className="font-mono text-lg font-bold tabular-nums text-[#141413] dark:text-[#f5c77e]">
+                              ${property.price.toLocaleString()}
+                              {property.priceUnit === "/mo" && (
+                                <span className="font-sans text-xs font-normal text-[#6b665d] dark:text-[#969084]">
+                                  {" "}
+                                  / mo
+                                </span>
+                              )}
+                            </span>
+                            <span className="text-xs font-medium text-[#1f5c45] dark:text-[#8ec4ad]">
+                              {property.availability}
+                            </span>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setFormError(null);
+                              setSelected(property);
+                            }}
+                            className={`mt-4 inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full px-4 text-xs font-semibold cursor-pointer ${
+                              hasInquired
+                                ? "rg-liquid-glass border border-[#1f5c45] bg-transparent text-[#1f5c45] dark:border-[#8ec4ad] dark:bg-white/[0.04] dark:text-[#8ec4ad]"
+                                : "rg-liquid-glass-solid bg-[#141413] text-[#f6f4ef] hover:bg-[#1f5c45] dark:bg-[#f5efe4] dark:text-[#0d0d10] dark:hover:bg-white"
+                            }`}
+                          >
+                            {hasInquired ? (
+                              <>
+                                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Viewing Requested</span>
+                              </>
+                            ) : (
+                              <>
+                                <span>Inspect &amp; Request Tour</span>
+                                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  </SpotlightCard>
+                </RevealBlock>
               );
             })}
           </div>
@@ -354,15 +411,17 @@ export function PropertiesSection({
 
         {inquiries.length > 0 && (
           <div
-            className="mt-8 rounded-xl border border-[#d6cfc0] bg-[#ece7dd] p-5 dark:border-white/12 dark:bg-[#1a1917]"
+            className="rg-card-elevated mt-8 rounded-2xl p-5"
             data-testid="property-inquiries"
           >
-            <h3 className="text-sm font-semibold text-[#141414] dark:text-[#f7f5f0]">Your Property Inquiries</h3>
-            <ul className="mt-2.5 divide-y divide-[#d6cfc0] dark:divide-white/10">
+            <h3 className="text-sm font-semibold text-[#141413] dark:text-[#faf7f0]">
+              Your Property Inquiries
+            </h3>
+            <ul className="mt-2.5 divide-y divide-[#141413]/10 dark:divide-white/[0.08]">
               {inquiries.map((inq) => (
-                <li key={inq.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-                  <span className="font-medium text-[#141414] dark:text-[#ece7dd]">{inq.propertyTitle}</span>
-                  <span className="text-xs text-[#57534a] dark:text-[#a7a195]">
+                <li key={inq.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
+                  <span className="font-medium text-[#141413] dark:text-[#ece7dd]">{inq.propertyTitle}</span>
+                  <span className="text-xs text-[#5a564e] dark:text-[#a8a296]">
                     Preferred tour: <span className="font-mono tabular-nums">{inq.preferredDate}</span> · Sent to owner
                   </span>
                 </li>
@@ -372,25 +431,27 @@ export function PropertiesSection({
         )}
       </div>
 
-      {/* Property Inquiry Modal */}
+      {/* Frosted-glass Property Inquiry Modal */}
       {selected && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label={`Inquire about ${selected.title}`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
           onClick={() => setSelected(null)}
         >
           <div
-            className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#e2ddd2] bg-[#f7f5f0] p-6 dark:border-white/15 dark:bg-[#181715] sm:p-8"
+            className="rg-surface-glass max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl p-6 sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-xs font-medium capitalize text-[#1f5c45] dark:text-[#8ec4ad]">
+                <p className="text-xs font-medium capitalize text-[#1f5c45] dark:text-[#f2be72]">
                   {selected.kind} · {selected.offer === "rent" ? "For Rent" : "For Sale"} · {selected.neighborhood}
                 </p>
-                <h3 className="mt-1 text-2xl font-bold text-[#141414] dark:text-[#f7f5f0]">{selected.title}</h3>
+                <h3 className="mt-1 text-2xl font-bold text-[#141413] dark:text-[#faf7f0]">
+                  {selected.title}
+                </h3>
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
@@ -403,10 +464,10 @@ export function PropertiesSection({
                       : `Bookmark ${selected.title}`
                   }
                   data-testid={`modal-bookmark-property-${selected.id}`}
-                  className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-full border cursor-pointer ${
                     wishlistedIds.has(selected.id)
-                      ? "border-[#1f5c45] bg-[#1f5c45] text-[#f7f5f0] hover:bg-[#184836] dark:border-[#8ec4ad] dark:bg-[#8ec4ad] dark:text-[#111110] dark:hover:bg-[#a6d4c0]"
-                      : "border-[#d6cfc0] text-[#141414] hover:bg-[#ece7dd] dark:border-white/15 dark:text-[#ece7dd] dark:hover:bg-white/10"
+                      ? "rg-liquid-glass-solid border-[#1f5c45] bg-[#1f5c45] text-[#f6f4ef] hover:bg-[#184836] dark:border-[#f2be72] dark:bg-[#f2be72] dark:text-[#0d0d10]"
+                      : "rg-liquid-glass border-[#141413]/15 bg-white/55 text-[#141413] hover:bg-white/80 dark:border-white/15 dark:bg-white/[0.05] dark:text-[#ece7dd] dark:hover:bg-white/12"
                   }`}
                 >
                   <Bookmark
@@ -418,26 +479,28 @@ export function PropertiesSection({
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close property inquiry"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#d6cfc0] text-[#141414] hover:bg-[#ece7dd] dark:border-white/15 dark:text-[#ece7dd] dark:hover:bg-white/10 cursor-pointer"
+                  className="rg-liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#141413]/15 bg-white/55 text-[#141413] hover:bg-white/80 dark:border-white/15 dark:bg-white/[0.05] dark:text-[#ece7dd] dark:hover:bg-white/12 cursor-pointer"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            <p className="mt-3 text-sm leading-relaxed text-[#4b473f] dark:text-[#b4aea2]">{selected.description}</p>
-            <p className="mt-2 text-xs text-[#57534a] dark:text-[#969084]">
+            <p className="mt-3 text-sm leading-relaxed text-[#4b473f] dark:text-[#b4aea2]">
+              {selected.description}
+            </p>
+            <p className="mt-2 text-xs text-[#5a564e] dark:text-[#969084]">
               {selected.areaLabel} · {selected.specs} · Listed by {selected.hostName}
             </p>
 
             <form
               onSubmit={handleInquiry}
               noValidate
-              className="mt-6 space-y-4 border-t border-[#e2ddd2] pt-5 dark:border-white/10"
+              className="mt-6 space-y-4 border-t border-[#141413]/10 pt-5 dark:border-white/[0.08]"
             >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="inq-name" className="block text-xs font-semibold text-[#141414] dark:text-[#ece7dd]">
+                  <label htmlFor="inq-name" className="block text-xs font-semibold text-[#141413] dark:text-[#ece7dd]">
                     Your name
                   </label>
                   <input
@@ -446,11 +509,11 @@ export function PropertiesSection({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Alex Morgan"
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#d6cfc0] bg-white px-3 text-sm text-[#141414] placeholder:text-[#857f74] focus:border-[#1f5c45] focus:outline-none dark:border-white/15 dark:bg-[#121110] dark:text-[#f7f5f0] dark:placeholder:text-[#7f7a70] dark:focus:border-[#8ec4ad]"
+                    className="rg-input mt-1.5 h-10 w-full rounded-xl px-3 text-sm placeholder:text-[#857f74] dark:placeholder:text-[#757068]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="inq-email" className="block text-xs font-semibold text-[#141414] dark:text-[#ece7dd]">
+                  <label htmlFor="inq-email" className="block text-xs font-semibold text-[#141413] dark:text-[#ece7dd]">
                     Email address
                   </label>
                   <input
@@ -459,13 +522,13 @@ export function PropertiesSection({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="alex@example.com"
-                    className="mt-1.5 h-10 w-full rounded-lg border border-[#d6cfc0] bg-white px-3 text-sm text-[#141414] placeholder:text-[#857f74] focus:border-[#1f5c45] focus:outline-none dark:border-white/15 dark:bg-[#121110] dark:text-[#f7f5f0] dark:placeholder:text-[#7f7a70] dark:focus:border-[#8ec4ad]"
+                    className="rg-input mt-1.5 h-10 w-full rounded-xl px-3 text-sm placeholder:text-[#857f74] dark:placeholder:text-[#757068]"
                   />
                 </div>
               </div>
 
               <div>
-                <label htmlFor="inq-date" className="block text-xs font-semibold text-[#141414] dark:text-[#ece7dd]">
+                <label htmlFor="inq-date" className="block text-xs font-semibold text-[#141413] dark:text-[#ece7dd]">
                   Preferred tour date
                 </label>
                 <input
@@ -473,12 +536,12 @@ export function PropertiesSection({
                   type="date"
                   value={preferredDate}
                   onChange={(e) => setPreferredDate(e.target.value)}
-                  className="mt-1.5 h-10 w-full rounded-lg border border-[#d6cfc0] bg-white px-3 font-mono text-sm text-[#141414] focus:border-[#1f5c45] focus:outline-none dark:border-white/15 dark:bg-[#121110] dark:text-[#f7f5f0] dark:focus:border-[#8ec4ad]"
+                  className="rg-input mt-1.5 h-10 w-full rounded-xl px-3 font-mono text-sm"
                 />
               </div>
 
               <div>
-                <label htmlFor="inq-msg" className="block text-xs font-semibold text-[#141414] dark:text-[#ece7dd]">
+                <label htmlFor="inq-msg" className="block text-xs font-semibold text-[#141413] dark:text-[#ece7dd]">
                   Note to owner (optional)
                 </label>
                 <textarea
@@ -487,7 +550,7 @@ export function PropertiesSection({
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share move-in timeline or questions about the property..."
-                  className="mt-1.5 w-full rounded-lg border border-[#d6cfc0] bg-white px-3 py-2 text-sm text-[#141414] placeholder:text-[#857f74] focus:border-[#1f5c45] focus:outline-none dark:border-white/15 dark:bg-[#121110] dark:text-[#f7f5f0] dark:placeholder:text-[#7f7a70] dark:focus:border-[#8ec4ad]"
+                  className="rg-input mt-1.5 w-full rounded-xl px-3 py-2 text-sm placeholder:text-[#857f74] dark:placeholder:text-[#757068]"
                 />
               </div>
 
@@ -499,7 +562,7 @@ export function PropertiesSection({
 
               <button
                 type="submit"
-                className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-[#141414] px-5 text-sm font-semibold text-[#ece7dd] hover:bg-[#1f5c45] dark:bg-[#ece7dd] dark:text-[#141414] dark:hover:bg-[#8ec4ad] cursor-pointer"
+                className="rg-liquid-glass-solid inline-flex h-11 w-full items-center justify-center rounded-full bg-[#141413] px-5 text-sm font-semibold text-[#f6f4ef] hover:bg-[#1f5c45] dark:bg-[#f5efe4] dark:text-[#0d0d10] dark:hover:bg-white cursor-pointer"
               >
                 Send Viewing Inquiry
               </button>

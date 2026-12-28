@@ -76,6 +76,7 @@ export const RENGIV_DEFAULT_LINKS: WipeLink[] = [
   { label: "Sell", href: "#sell" },
   { label: "Transport", href: "#transport" },
   { label: "Properties", href: "#properties" },
+  { label: "Elite Club", href: "/elite-club" },
 ];
 
 export const RENGIV_DEFAULT_QUESTIONS = [
@@ -107,7 +108,7 @@ const css =
   ".pwh-wash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 80% at 50% -12%,rgba(255,255,255,.1),rgba(255,255,255,0) 62%),radial-gradient(90% 60% at 50% 115%,rgba(0,0,0,.14),rgba(0,0,0,0) 70%)}" +
   ".pwh-bar{position:absolute;left:var(--pwh-g);right:var(--pwh-g);top:var(--pwh-g);height:44px;display:flex;align-items:center;justify-content:space-between}" +
   ".pwh-logo{font-size:17px;line-height:1;letter-spacing:.24em;font-weight:600;text-transform:uppercase;text-decoration:none;color:inherit;white-space:nowrap}" +
-  ".pwh-links{position:absolute;left:50%;top:0;height:44px;transform:translateX(-50%);display:flex;align-items:center;gap:30px;margin:0;padding:0;list-style:none}" +
+  ".pwh-links{position:absolute;left:50%;top:0;height:44px;transform:translateX(-50%);display:flex;align-items:center;gap:clamp(16px,2vw,28px);margin:0;padding:0;list-style:none}" +
   ".pwh-links a{color:inherit;text-decoration:none;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding:3px 0;transition:background-size .3s}" +
   ".pwh-links a:hover,.pwh-links a:focus-visible{background-size:100% 1px}" +
   ".pwh-tools{display:flex;align-items:center;gap:6px}" +
@@ -142,7 +143,7 @@ const css =
   "@keyframes pwh-rise{from{opacity:0;transform:translateY(38%)}to{opacity:1;transform:none}}" +
   ".pwh-fade{animation:pwh-fade .8s ease both}" +
   "@keyframes pwh-fade{from{opacity:0}to{opacity:1}}" +
-  "@container (max-width:860px){.pwh-links,.pwh-tool-label{display:none}.pwh-menu{display:inline-flex}}" +
+  "@container (max-width:1040px){.pwh-links,.pwh-tool-label{display:none}.pwh-menu{display:inline-flex}}" +
   "@container (max-width:520px){.pwh-logo{font-size:15px;letter-spacing:.2em}.pwh-tool{padding:0 8px}.pwh-tagline{font-size:14px}}" +
   "@media (prefers-reduced-motion:reduce){.pwh-in,.pwh-fade{animation:none}.pwh-sheet,.pwh-sheet[data-open=true],.pwh-cta,.pwh-cta svg,.pwh-links a{transition:none}}";
 

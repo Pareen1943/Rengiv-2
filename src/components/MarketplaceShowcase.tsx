@@ -145,7 +145,7 @@ export function MarketplaceShowcase({
       data-testid="marketplace-showcase"
       data-active-panel={activePanel ?? "none"}
       aria-label="Rengiv interactive marketplace showcase"
-      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden border-t border-white/[0.12] border-b border-b-white/10 bg-[#0d0d0d] text-[#ece7dd] md:h-[100svh] md:min-h-[680px] md:max-h-[1040px]"
+      className="relative flex min-h-[100svh] w-full flex-col overflow-hidden border-t border-white/[0.1] border-b border-b-white/[0.08] bg-[#070709] text-[#ece7dd] md:h-[100svh] md:min-h-[680px] md:max-h-[1040px]"
     >
       {/* Integrated editorial header bar (emerges smoothly with scroll and stays unified across viewports) */}
       <motion.div
@@ -155,7 +155,7 @@ export function MarketplaceShowcase({
             ? undefined
             : { opacity: headerOpacity, y: headerY }
         }
-        className="relative z-20 flex shrink-0 items-center justify-between gap-4 border-b border-white/10 bg-[#0d0d0d]/95 px-5 py-4 backdrop-blur-xs sm:px-8 md:py-4.5"
+        className="relative z-20 flex shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] bg-[#070709]/92 px-5 py-4 backdrop-blur-xl sm:px-8 md:py-4.5"
       >
         <div className="flex min-w-0 items-center gap-3">
           <span className="whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.22em] text-[#a59f93] sm:hidden">
@@ -220,12 +220,12 @@ export function MarketplaceShowcase({
               onPointerMove={(e) => handleMouseMove(e, panel.id)}
               onClick={() => selectPanel(panel.id)}
               onKeyDown={(e) => handlePanelKeyDown(e, panel.id)}
-              className={`group relative flex cursor-pointer flex-col justify-end overflow-hidden border-white/10 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#ece7dd] transition-[flex-grow,min-height,background-color] duration-[720ms] ease-[cubic-bezier(0.25,0.9,0.3,1)] motion-reduce:transition-none ${
+              className={`group relative flex cursor-pointer flex-col justify-end overflow-hidden border-white/[0.08] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#f2be72] transition-[flex-grow,min-height,background-color] duration-[720ms] ease-[cubic-bezier(0.25,0.9,0.3,1)] motion-reduce:transition-none ${
                 index < SHOWCASE_PANELS.length - 1 ? "border-b md:border-b-0 md:border-r" : ""
               } ${
                 isActive
-                  ? "min-h-[480px] bg-[#131211] md:min-h-0"
-                  : "min-h-[118px] bg-[#0e0e0d] hover:bg-[#131311] md:min-h-0"
+                  ? "min-h-[480px] bg-[#0e0e12] md:min-h-0"
+                  : "min-h-[118px] bg-[#08080b] hover:bg-[#0e0e12] md:min-h-0"
               }`}
             >
               {/* Progressive staggered reveal wrapper (never blocks panel geometry or clicks) */}
@@ -392,7 +392,7 @@ export function MarketplaceShowcase({
                               e.stopPropagation();
                               onSelectDestination(panel);
                             }}
-                            className="group/cta inline-flex h-12 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full bg-[#ece7dd] px-6 text-sm font-semibold text-[#141414] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#f7f5f0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ece7dd]"
+                            className="rg-liquid-glass-dark group/cta inline-flex h-12 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full bg-[#ece7dd]/95 px-6 text-sm font-semibold text-[#141414] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ece7dd]"
                           >
                             <span>{panel.ctaLabel}</span>
                             <ArrowRight
@@ -434,10 +434,10 @@ export function MarketplaceShowcase({
                           selectPanel(panel.id);
                         }
                       }}
-                      className={`group/arrow inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ece7dd] ${
+                      className={`rg-liquid-glass-dark group/arrow inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ece7dd] ${
                         isActive
-                          ? "border-[#ece7dd]/45 bg-[#ece7dd]/10 text-[#ece7dd] hover:scale-105 hover:border-[#ece7dd] hover:bg-[#ece7dd] hover:text-[#141414]"
-                          : "border-white/18 bg-transparent text-[#8a8479] group-hover:scale-105 group-hover:border-[#ece7dd]/50 group-hover:text-[#ece7dd]"
+                          ? "border-[#ece7dd]/45 bg-[#ece7dd]/14 text-[#ece7dd] hover:border-[#ece7dd] hover:bg-[#ece7dd] hover:text-[#141414]"
+                          : "border-white/18 bg-white/[0.04] text-[#b4aea2] group-hover:border-[#ece7dd]/50 group-hover:text-[#ece7dd]"
                       }`}
                     >
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px] group-hover/arrow:translate-x-[1.5px] group-hover/arrow:-translate-y-[1.5px]" />

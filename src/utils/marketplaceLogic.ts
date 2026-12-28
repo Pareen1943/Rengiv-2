@@ -95,7 +95,7 @@ export const INITIAL_PRODUCTS: ProductListing[] = [
     distanceKm: 1.2,
     ownerName: "Maya Lin",
     description:
-      "Includes weather-sealed body, 35mm f/1.4 lens, waxed canvas strap, two charged batteries, and dual charger. Ready for weekend shoots or long-term ownership.",
+      "Includes weather-sealed camera body, 35mm f/1.4 lens, waxed canvas strap, two charged batteries, and dual charger. Ready for weekend shoots or long-term ownership.",
     image: "/src/assets/images/rengiv_rent_camera_1796301640181.jpg",
     availableToday: true,
   },

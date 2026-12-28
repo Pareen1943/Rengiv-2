@@ -55,14 +55,14 @@ export function HeroMarketplaceTransition({
   return (
     <div
       data-testid="hero-marketplace-stage"
-      className="relative w-full bg-[#0d0d0d]"
+      className="relative w-full bg-[#070709]"
     >
       {/* Sticky hero canvas that yields gracefully as the marketplace ascends */}
       <div
         className={
           prefersReducedMotion
             ? "relative z-0 w-full"
-            : "sticky top-0 z-0 h-[100svh] w-full overflow-hidden bg-[#0d0d0d]"
+            : "sticky top-0 z-0 h-[100svh] w-full overflow-hidden bg-[#070709]"
         }
       >
         <motion.div
@@ -80,12 +80,12 @@ export function HeroMarketplaceTransition({
           {hero}
         </motion.div>
 
-        {/* Atmospheric dark charcoal veil bridging the hero into the marketplace */}
+        {/* Atmospheric obsidian veil bridging the hero into the marketplace */}
         {!prefersReducedMotion && (
           <motion.div
             aria-hidden="true"
             style={{ opacity: heroVeilOpacity }}
-            className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-[#0b0b0b]/78 via-[#0d0d0d]/90 to-[#0d0d0d]"
+            className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-b from-[#070709]/76 via-[#070709]/90 to-[#070709]"
           />
         )}
       </div>
@@ -102,7 +102,7 @@ export function HeroMarketplaceTransition({
                 borderTopRightRadius: showcaseCornerRadius,
               }
         }
-        className="relative z-10 overflow-hidden bg-[#0d0d0d] shadow-[0_-28px_72px_rgba(0,0,0,0.52)]"
+        className="relative z-10 overflow-hidden bg-[#070709] shadow-[0_-32px_84px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(255,255,255,0.12)]"
       >
         {renderMarketplace({ headerOpacity, headerY })}
       </motion.div>
