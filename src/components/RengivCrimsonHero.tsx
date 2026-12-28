@@ -1,7 +1,6 @@
 import * as React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, ArrowUpRight, LogOut, Mail, Menu, Moon, Search, Sun, User, X } from "lucide-react";
-import { OrganicCrimsonHero3D } from "./OrganicCrimsonHero3D";
 import { HERO_PRIMARY_NAV } from "../utils/organicSculptureLogic";
 import { useAuth } from "./auth/auth-provider";
 import { useAuthGateway } from "./auth/auth-gateway";
@@ -97,7 +96,17 @@ export function RengivCrimsonHero({
       className={`relative flex min-h-[100svh] w-full flex-col overflow-hidden bg-[#050505] text-[#F5F5F5] lg:h-[100svh] lg:min-h-[680px] ${className}`}
     >
       {/* Layer 1 & 2: Near-black backdrop + Custom organic 3D crimson sculpture */}
-      <OrganicCrimsonHero3D className="z-0" />
+      <div
+        aria-hidden="true"
+        data-testid="hero-logo-image"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-transparent"
+      >
+        <img
+          src="/assets/rengiv-logo.png"
+          alt=""
+          className="absolute right-[6%] top-1/2 w-[min(44vw,520px)] -translate-y-1/2 object-contain opacity-95 max-sm:right-[-6%] max-sm:top-[43%] max-sm:w-[min(74vw,420px)] max-sm:opacity-65"
+        />
+      </div>
 
       {/* Subtle obsidian edge scrims keeping headline, top nav, and mobile copy razor-legible */}
       <div
