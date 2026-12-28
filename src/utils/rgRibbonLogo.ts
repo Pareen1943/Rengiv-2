@@ -327,30 +327,27 @@ export function buildRgRibbonLogo(
   });
 
   // Architectural volume & bold proportions with clean open counter spaces
-  const halfWidth = 0.138;
-  const halfDepth = 0.265;
-  const bevelRadius = 0.044;
+  // Dimensions and over-under depth tuned to the supplied interlaced P/G mark.
+  const halfWidth = 0.132;
+  const halfDepth = 0.205;
+  const bevelRadius = 0.036;
 
-  // Crossover AO shadows giving clear depth separation between front & rear strands
   const crossoverRearAo: AoPoint = {
-    pos: new THREE.Vector3(-0.08, -0.06, -0.34),
-    radius: 0.92,
-    strength: 0.66,
+    pos: new THREE.Vector3(0.02, -0.12, -0.34),
+    radius: 0.72,
+    strength: 0.58,
   };
   const rBowlJoinAo: AoPoint = {
-    pos: new THREE.Vector3(-0.78, 0.78, 0.06),
-    radius: 0.42,
-    strength: 0.34,
+    pos: new THREE.Vector3(-1.42, 0.06, 0.02),
+    radius: 0.34,
+    strength: 0.28,
   };
 
   const strokes: RibbonStrokeSpec[] = [
-    // 1. Primary continuous infinity strand:
-    //    R bottom-left foot -> straight vertical stem -> generous top R arch ->
-    //    passes CLEANLY IN FRONT (+0.28) across center crossover -> bottom-right
-    //    valley -> rounded right G elbow -> G horizontal crossbar rounded cap
+    // P stroke: upright stem, rounded bowl, diagonal crossover, and inner return.
     {
-      name: "rg-primary-front-ribbon",
-      tubularSegments: scaleSeg(200),
+      name: "rg-p-front-ribbon",
+      tubularSegments: scaleSeg(220),
       halfWidth,
       halfDepth,
       bevelRadius,
@@ -358,69 +355,65 @@ export function buildRgRibbonLogo(
       capEnd: true,
       aoPoints: [rBowlJoinAo],
       points: [
-        [-1.94, -1.26, 0.02],
-        [-1.94, -0.45, 0.02],
-        [-1.93, 0.42, 0.03],
-        [-1.72, 1.06, 0.08],
-        [-1.22, 1.32, 0.16],
-        [-0.68, 0.98, 0.26],
-        [-0.08, -0.06, 0.3],   // FRONT of center crossover
-        [0.52, -1.04, 0.18],
-        [1.1, -1.32, 0.04],
-        [1.72, -1.04, -0.02],
-        [1.98, -0.5, -0.02],
-        [1.96, -0.26, 0.03],
-        [1.82, -0.15, 0.07],
-        [1.46, -0.14, 0.1],
-        [0.94, -0.14, 0.12],   // G horizontal crossbar rounded cap
+        [-1.78, -1.52, 0.02],
+        [-1.78, -0.54, 0.02],
+        [-1.77, 0.48, 0.02],
+        [-1.65, 1.17, 0.04],
+        [-1.24, 1.42, 0.07],
+        [-0.82, 1.18, 0.13],
+        [-0.42, 0.62, 0.22],
+        [0.02, -0.12, 0.30],
+        [-0.38, -0.78, 0.18],
+        [-0.80, -1.24, 0.07],
+        [-1.18, -1.22, 0.03],
+        [-1.55, -0.72, 0.02],
+        [-1.68, -0.34, 0.02],
+        [-1.22, -0.34, 0.02],
+        [-0.86, -0.10, 0.03],
+        [-0.76, 0.38, 0.04],
       ],
     },
 
-    // 2. Secondary continuous infinity strand:
-    //    R lower stem junction -> diagonal leg -> left bottom trough ->
-    //    passes CLEANLY BEHIND (-0.32) center crossover -> wide top G arch ->
-    //    upper-right G hook rounded end cap
+    // G stroke: deep rear loop returns beneath the P at the crossover.
     {
-      name: "rg-secondary-rear-ribbon",
-      tubularSegments: scaleSeg(184),
-      halfWidth,
-      halfDepth,
-      bevelRadius,
-      capStart: false,
-      capEnd: true,
-      aoPoints: [crossoverRearAo],
-      points: [
-        [-1.94, -0.2, 0.02],
-        [-1.58, -0.88, -0.06],
-        [-1.06, -1.32, -0.16],
-        [-0.5, -0.96, -0.28],
-        [-0.06, -0.06, -0.34], // REAR of center crossover (clear air gap!)
-        [0.56, 0.98, -0.16],
-        [1.18, 1.32, -0.02],
-        [1.82, 1.02, 0.06],
-        [1.94, 0.38, 0.08],    // G upper hook rounded cap
-      ],
-    },
-
-    // 3. Inner R horizontal bar curving upward seamlessly inside the front arch
-    //    (exact matching Z along the R stem eliminates any pinch or notch!)
-    {
-      name: "rg-r-bowl-inner-ribbon",
-      tubularSegments: scaleSeg(104),
+      name: "rg-g-rear-ribbon",
+      tubularSegments: scaleSeg(220),
       halfWidth,
       halfDepth,
       bevelRadius,
       capStart: false,
       capEnd: false,
-      aoPoints: [
-        { pos: new THREE.Vector3(-0.76, 0.66, -0.02), radius: 0.48, strength: 0.42 },
-      ],
+      aoPoints: [crossoverRearAo],
       points: [
-        [-1.94, -0.2, 0.02],
-        [-1.52, -0.2, 0.02],
-        [-1.04, -0.06, 0.02],
-        [-0.72, 0.36, 0.04],
-        [-0.84, 0.82, 0.18],
+        [0.34, -0.12, -0.34],
+        [0.55, 0.48, -0.28],
+        [0.91, 1.10, -0.17],
+        [1.30, 1.40, -0.06],
+        [1.72, 1.20, 0.03],
+        [1.96, 0.66, 0.08],
+        [1.92, 0.02, 0.08],
+        [1.75, -0.66, 0.05],
+        [1.30, -1.20, -0.04],
+        [0.76, -1.28, -0.18],
+        [0.35, -0.78, -0.28],
+        [0.34, -0.12, -0.34],
+      ],
+    },
+
+    // G crossbar with rounded tips as in the supplied reference.
+    {
+      name: "rg-g-crossbar",
+      tubularSegments: scaleSeg(86),
+      halfWidth,
+      halfDepth,
+      bevelRadius,
+      capStart: true,
+      capEnd: true,
+      aoPoints: [crossoverRearAo],
+      points: [
+        [0.77, -0.14, 0.04],
+        [1.12, -0.14, 0.04],
+        [1.52, -0.14, 0.04],
       ],
     },
   ];
